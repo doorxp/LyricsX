@@ -17,7 +17,7 @@ import Regex
 
 class AppController: NSObject {
     
-    static let shared = AppController()
+    @MainActor static let shared = AppController()
     
     let lyricsManager = LyricsProviders.Group()
     

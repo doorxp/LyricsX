@@ -7,6 +7,8 @@
 //  file, You can obtain one at https://mozilla.org/MPL/2.0/.
 //
 
+import Foundation
+import GenericID
 import OpenCC
 
 extension ChineseConverter {
@@ -18,7 +20,7 @@ extension ChineseConverter {
     
     private static var _shared: ChineseConverter?
     
-    private static let observer = defaults.observe(.chineseConversionIndex, options: [.new, .initial]) { _, change in
+    private static let observer = defaults.observe(UserDefaults.DefaultsKeys.chineseConversionIndex, options: [.new, .initial]) { _, change in
         switch change.newValue {
         case 1: ChineseConverter._shared = try! ChineseConverter(options: [.simplify])
         case 2: ChineseConverter._shared = try! ChineseConverter(options: [.traditionalize])
