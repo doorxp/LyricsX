@@ -813,7 +813,7 @@
                                                                             <connections>
                                                                                 <binding destination="Nm6-oq-wpY" name="value" keyPath="values.DesktopLyricsBackgroundColor" id="jsB-V5-Kpy">
                                                                                     <dictionary key="options">
-                                                                                        <string key="NSValueTransformerName">NSKeyedUnarchiveFromData</string>
+                                                                                        <string key="NSValueTransformerName">NSSecureUnarchiveFromData</string>
                                                                                     </dictionary>
                                                                                 </binding>
                                                                             </connections>
@@ -845,7 +845,7 @@
                                                                             <connections>
                                                                                 <binding destination="Nm6-oq-wpY" name="value" keyPath="values.DesktopLyricsColor" id="4j3-XC-g9Q">
                                                                                     <dictionary key="options">
-                                                                                        <string key="NSValueTransformerName">NSKeyedUnarchiveFromData</string>
+                                                                                        <string key="NSValueTransformerName">NSSecureUnarchiveFromData</string>
                                                                                     </dictionary>
                                                                                 </binding>
                                                                             </connections>
@@ -877,7 +877,7 @@
                                                                             <connections>
                                                                                 <binding destination="Nm6-oq-wpY" name="value" keyPath="values.DesktopLyricsProgressColor" id="0l4-H1-ez5">
                                                                                     <dictionary key="options">
-                                                                                        <string key="NSValueTransformerName">NSKeyedUnarchiveFromData</string>
+                                                                                        <string key="NSValueTransformerName">NSSecureUnarchiveFromData</string>
                                                                                     </dictionary>
                                                                                 </binding>
                                                                             </connections>
@@ -909,7 +909,7 @@
                                                                             <connections>
                                                                                 <binding destination="Nm6-oq-wpY" name="value" keyPath="values.DesktopLyricsShadowColor" id="RMb-tR-oEG">
                                                                                     <dictionary key="options">
-                                                                                        <string key="NSValueTransformerName">NSKeyedUnarchiveFromData</string>
+                                                                                        <string key="NSValueTransformerName">NSSecureUnarchiveFromData</string>
                                                                                     </dictionary>
                                                                                 </binding>
                                                                             </connections>
@@ -1018,7 +1018,7 @@
                                                     <connections>
                                                         <binding destination="Nm6-oq-wpY" name="value" keyPath="values.LyricsWindowTextColor" id="k39-9D-0Sh">
                                                             <dictionary key="options">
-                                                                <string key="NSValueTransformerName">NSKeyedUnarchiveFromData</string>
+                                                                <string key="NSValueTransformerName">NSSecureUnarchiveFromData</string>
                                                             </dictionary>
                                                         </binding>
                                                     </connections>
@@ -1041,7 +1041,7 @@
                                                     <connections>
                                                         <binding destination="Nm6-oq-wpY" name="value" keyPath="values.LyricsWindowHighlightColor" id="QMd-GF-gyP">
                                                             <dictionary key="options">
-                                                                <string key="NSValueTransformerName">NSKeyedUnarchiveFromData</string>
+                                                                <string key="NSValueTransformerName">NSSecureUnarchiveFromData</string>
                                                             </dictionary>
                                                         </binding>
                                                     </connections>
@@ -1096,145 +1096,179 @@
                         <rect key="frame" x="0.0" y="0.0" width="600" height="408"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <button translatesAutoresizingMaskIntoConstraints="NO" id="XfX-or-1LJ">
-                                <rect key="frame" x="18" y="369" width="134" height="16"/>
-                                <buttonCell key="cell" type="check" title="Enable lyrics filter" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="kEd-lC-aAH">
-                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="14" id="if5-rI-BfC"/>
-                                </constraints>
-                                <connections>
-                                    <binding destination="QTW-Rd-aiV" name="value" keyPath="values.LyricsFilterEnabled" id="d3X-0d-gr8"/>
-                                </connections>
-                            </button>
-                            <scrollView autohidesScrollers="YES" horizontalLineScroll="22" horizontalPageScroll="10" verticalLineScroll="22" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vz7-Vi-Uvh" userLabel="Keyword">
-                                <rect key="frame" x="20" y="72" width="560" height="260"/>
-                                <clipView key="contentView" id="GTL-P9-DNY">
-                                    <rect key="frame" x="1" y="1" width="558" height="258"/>
-                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                    <subviews>
-                                        <tableView focusRingType="none" verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowHeight="20" id="TWq-TW-A8d">
-                                            <rect key="frame" x="0.0" y="0.0" width="558" height="258"/>
+                            <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="9" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="GBU-qJ-lQ6">
+                                <rect key="frame" x="20" y="19" width="560" height="365"/>
+                                <subviews>
+                                    <button translatesAutoresizingMaskIntoConstraints="NO" id="XfX-or-1LJ">
+                                        <rect key="frame" x="-2" y="350" width="134" height="16"/>
+                                        <buttonCell key="cell" type="check" title="Enable lyrics filter" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="kEd-lC-aAH">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                        </buttonCell>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="14" id="if5-rI-BfC"/>
+                                        </constraints>
+                                        <connections>
+                                            <binding destination="QTW-Rd-aiV" name="value" keyPath="values.LyricsFilterEnabled" id="d3X-0d-gr8"/>
+                                        </connections>
+                                    </button>
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="12H-lM-uSV">
+                                        <rect key="frame" x="-2" y="328" width="471" height="14"/>
+                                        <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Lyrics lines matching following rules will be ignored. Use &quot;/&quot; to start a regular expression." id="19E-DG-Q23">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <scrollView autohidesScrollers="YES" horizontalLineScroll="22" horizontalPageScroll="10" verticalLineScroll="22" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vz7-Vi-Uvh" userLabel="Keyword">
+                                        <rect key="frame" x="0.0" y="59" width="560" height="260"/>
+                                        <clipView key="contentView" id="GTL-P9-DNY">
+                                            <rect key="frame" x="1" y="1" width="558" height="258"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                            <size key="intercellSpacing" width="3" height="2"/>
-                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                            <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
-                                            <tableColumns>
-                                                <tableColumn width="517" minWidth="40" maxWidth="1000" id="QdM-iA-Hjj">
-                                                    <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Keyword">
-                                                        <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
-                                                        <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
-                                                    </tableHeaderCell>
-                                                    <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" title="Text" id="wzG-Up-fN8">
-                                                        <font key="font" metaFont="system"/>
-                                                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
-                                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                        <attributedString key="userComments">
-                                                            <fragment content="#bc-ignore!">
-                                                                <attributes>
-                                                                    <font key="NSFont" metaFont="message" size="11"/>
-                                                                    <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
-                                                                </attributes>
-                                                            </fragment>
-                                                        </attributedString>
-                                                    </textFieldCell>
-                                                    <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
-                                                    <attributedString key="userComments">
-                                                        <fragment content="#bc-ignore!">
-                                                            <attributes>
-                                                                <font key="NSFont" metaFont="message" size="11"/>
-                                                                <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
-                                                            </attributes>
-                                                        </fragment>
-                                                    </attributedString>
-                                                    <connections>
-                                                        <binding destination="0dY-rB-aBJ" name="value" keyPath="arrangedObjects.keyword" id="vBW-qd-fj4"/>
-                                                    </connections>
-                                                </tableColumn>
-                                            </tableColumns>
-                                        </tableView>
-                                    </subviews>
-                                </clipView>
+                                            <subviews>
+                                                <tableView focusRingType="none" verticalHuggingPriority="750" allowsExpansionToolTips="YES" alternatingRowBackgroundColors="YES" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowHeight="20" id="TWq-TW-A8d">
+                                                    <rect key="frame" x="0.0" y="0.0" width="558" height="258"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                    <size key="intercellSpacing" width="3" height="2"/>
+                                                    <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                                                    <tableColumns>
+                                                        <tableColumn width="517" minWidth="40" maxWidth="1000" id="QdM-iA-Hjj">
+                                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Keyword">
+                                                                <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                                            </tableHeaderCell>
+                                                            <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" title="Text" id="wzG-Up-fN8">
+                                                                <font key="font" metaFont="system"/>
+                                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                                <attributedString key="userComments">
+                                                                    <fragment content="#bc-ignore!">
+                                                                        <attributes>
+                                                                            <font key="NSFont" metaFont="message" size="11"/>
+                                                                            <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                                        </attributes>
+                                                                    </fragment>
+                                                                </attributedString>
+                                                            </textFieldCell>
+                                                            <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                                            <attributedString key="userComments">
+                                                                <fragment content="#bc-ignore!">
+                                                                    <attributes>
+                                                                        <font key="NSFont" metaFont="message" size="11"/>
+                                                                        <paragraphStyle key="NSParagraphStyle" alignment="natural" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                                    </attributes>
+                                                                </fragment>
+                                                            </attributedString>
+                                                            <connections>
+                                                                <binding destination="0dY-rB-aBJ" name="value" keyPath="arrangedObjects.keyword" id="vBW-qd-fj4"/>
+                                                            </connections>
+                                                        </tableColumn>
+                                                    </tableColumns>
+                                                </tableView>
+                                            </subviews>
+                                        </clipView>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="200" id="76x-ZZ-y2t"/>
+                                            <constraint firstAttribute="height" constant="260" id="IOt-fa-JI8"/>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="160" id="tIK-NZ-yR0"/>
+                                        </constraints>
+                                        <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="DZ9-1k-eD8">
+                                            <rect key="frame" x="1" y="241" width="558" height="16"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </scroller>
+                                        <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="Mfp-OV-TL7">
+                                            <rect key="frame" x="224" y="17" width="15" height="102"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </scroller>
+                                    </scrollView>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="top" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="BAm-gN-qrE">
+                                        <rect key="frame" x="0.0" y="29" width="42" height="21"/>
+                                        <subviews>
+                                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="K5Z-h7-BAg">
+                                                <rect key="frame" x="0.0" y="0.0" width="21" height="21"/>
+                                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="NSAddTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="DHA-hh-fQM">
+                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                    <font key="font" metaFont="system"/>
+                                                </buttonCell>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" secondItem="K5Z-h7-BAg" secondAttribute="height" id="65j-Bf-rL8"/>
+                                                </constraints>
+                                                <connections>
+                                                    <action selector="insert:" target="0dY-rB-aBJ" id="6n6-mw-7xL"/>
+                                                </connections>
+                                            </button>
+                                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8CL-CP-GqX">
+                                                <rect key="frame" x="21" y="0.0" width="21" height="21"/>
+                                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="NSRemoveTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="zZw-DN-yvh">
+                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                    <font key="font" metaFont="system"/>
+                                                </buttonCell>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" secondItem="8CL-CP-GqX" secondAttribute="height" id="h8V-Xv-TQZ"/>
+                                                </constraints>
+                                                <connections>
+                                                    <action selector="remove:" target="0dY-rB-aBJ" id="g1c-Sh-0mi"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                    <stackView distribution="fill" orientation="vertical" alignment="trailing" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Y8P-ME-KOC">
+                                        <rect key="frame" x="20" y="0.0" width="520" height="20"/>
+                                        <subviews>
+                                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="arP-Ki-dUV">
+                                                <rect key="frame" x="458" y="-7" width="69" height="32"/>
+                                                <buttonCell key="cell" type="push" title="Reset" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="XUF-aM-ZmS">
+                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                    <font key="font" metaFont="system"/>
+                                                </buttonCell>
+                                                <connections>
+                                                    <action selector="resetFilterKey:" target="lN1-gG-AVq" id="JlI-1U-9qq"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="200" id="76x-ZZ-y2t"/>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="160" id="tIK-NZ-yR0"/>
+                                    <constraint firstAttribute="trailing" secondItem="Y8P-ME-KOC" secondAttribute="trailing" constant="20" symbolic="YES" id="4DZ-76-08G"/>
+                                    <constraint firstItem="Y8P-ME-KOC" firstAttribute="leading" secondItem="GBU-qJ-lQ6" secondAttribute="leading" constant="20" symbolic="YES" id="XkF-5X-5V3"/>
+                                    <constraint firstAttribute="trailing" secondItem="Vz7-Vi-Uvh" secondAttribute="trailing" id="pe4-oq-tOl"/>
+                                    <constraint firstItem="Vz7-Vi-Uvh" firstAttribute="leading" secondItem="GBU-qJ-lQ6" secondAttribute="leading" id="yxN-ve-h5z"/>
                                 </constraints>
-                                <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="DZ9-1k-eD8">
-                                    <rect key="frame" x="1" y="241" width="558" height="16"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </scroller>
-                                <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="Mfp-OV-TL7">
-                                    <rect key="frame" x="224" y="17" width="15" height="102"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </scroller>
-                            </scrollView>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8CL-CP-GqX">
-                                <rect key="frame" x="39" y="53" width="20" height="20"/>
-                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="NSRemoveTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="zZw-DN-yvh">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <constraints>
-                                    <constraint firstAttribute="width" secondItem="8CL-CP-GqX" secondAttribute="height" id="h8V-Xv-TQZ"/>
-                                </constraints>
-                                <connections>
-                                    <action selector="remove:" target="0dY-rB-aBJ" id="g1c-Sh-0mi"/>
-                                </connections>
-                            </button>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="arP-Ki-dUV">
-                                <rect key="frame" x="518" y="13" width="69" height="32"/>
-                                <buttonCell key="cell" type="push" title="Reset" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="XUF-aM-ZmS">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="resetFilterKey:" target="lN1-gG-AVq" id="JlI-1U-9qq"/>
-                                </connections>
-                            </button>
-                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="K5Z-h7-BAg">
-                                <rect key="frame" x="20" y="53" width="20" height="20"/>
-                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="NSAddTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="DHA-hh-fQM">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <constraints>
-                                    <constraint firstAttribute="width" secondItem="K5Z-h7-BAg" secondAttribute="height" id="65j-Bf-rL8"/>
-                                    <constraint firstAttribute="width" constant="20" id="S1Q-nZ-XU8"/>
-                                </constraints>
-                                <connections>
-                                    <action selector="insert:" target="0dY-rB-aBJ" id="6n6-mw-7xL"/>
-                                </connections>
-                            </button>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="12H-lM-uSV">
-                                <rect key="frame" x="18" y="348" width="471" height="14"/>
-                                <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Lyrics lines matching following rules will be ignored. Use &quot;/&quot; to start a regular expression." id="19E-DG-Q23">
-                                    <font key="font" metaFont="message" size="11"/>
-                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                </textFieldCell>
-                            </textField>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
                         </subviews>
                         <constraints>
-                            <constraint firstItem="K5Z-h7-BAg" firstAttribute="leading" secondItem="Vz7-Vi-Uvh" secondAttribute="leading" id="11l-Du-OP6"/>
-                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="12H-lM-uSV" secondAttribute="trailing" constant="20" id="1aD-JI-T18"/>
-                            <constraint firstAttribute="bottom" secondItem="Vz7-Vi-Uvh" secondAttribute="bottom" constant="72" id="42x-R9-Xwv"/>
-                            <constraint firstItem="8CL-CP-GqX" firstAttribute="leading" secondItem="K5Z-h7-BAg" secondAttribute="trailing" constant="-1" id="660-Ks-BUg"/>
-                            <constraint firstItem="12H-lM-uSV" firstAttribute="leading" secondItem="XfX-or-1LJ" secondAttribute="leading" id="BZH-xK-SuH"/>
-                            <constraint firstItem="12H-lM-uSV" firstAttribute="top" secondItem="XfX-or-1LJ" secondAttribute="bottom" constant="8" id="CM8-yX-lsH"/>
-                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="XfX-or-1LJ" secondAttribute="trailing" constant="20" id="CMP-Ho-ygJ"/>
-                            <constraint firstItem="arP-Ki-dUV" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="jcL-Yv-YP6" secondAttribute="leading" constant="20" id="DLv-gv-kPO"/>
-                            <constraint firstItem="XfX-or-1LJ" firstAttribute="top" secondItem="jcL-Yv-YP6" secondAttribute="top" constant="24" id="Gaf-kP-iYA"/>
-                            <constraint firstAttribute="bottom" secondItem="arP-Ki-dUV" secondAttribute="bottom" constant="20" id="JjW-Y6-eMj"/>
-                            <constraint firstItem="Vz7-Vi-Uvh" firstAttribute="leading" secondItem="jcL-Yv-YP6" secondAttribute="leading" constant="20" id="Kqw-Sb-2MC"/>
-                            <constraint firstItem="K5Z-h7-BAg" firstAttribute="top" secondItem="Vz7-Vi-Uvh" secondAttribute="bottom" constant="-1" id="MZE-ZE-wzX"/>
-                            <constraint firstItem="XfX-or-1LJ" firstAttribute="leading" secondItem="jcL-Yv-YP6" secondAttribute="leading" constant="20" id="Xk2-8I-lDG"/>
-                            <constraint firstItem="Vz7-Vi-Uvh" firstAttribute="top" secondItem="12H-lM-uSV" secondAttribute="bottom" constant="16" id="cCw-pd-v5c"/>
-                            <constraint firstAttribute="trailing" secondItem="Vz7-Vi-Uvh" secondAttribute="trailing" constant="20" id="dxX-sw-Gco"/>
-                            <constraint firstItem="8CL-CP-GqX" firstAttribute="top" secondItem="K5Z-h7-BAg" secondAttribute="top" id="iAt-vj-Ti4"/>
-                            <constraint firstAttribute="trailing" secondItem="arP-Ki-dUV" secondAttribute="trailing" constant="20" id="ntS-Qa-01M"/>
-                            <constraint firstItem="8CL-CP-GqX" firstAttribute="bottom" secondItem="K5Z-h7-BAg" secondAttribute="bottom" id="zAW-SR-6Aa"/>
+                            <constraint firstAttribute="trailing" secondItem="GBU-qJ-lQ6" secondAttribute="trailing" constant="20" symbolic="YES" id="KoU-71-Bp1"/>
+                            <constraint firstItem="GBU-qJ-lQ6" firstAttribute="leading" secondItem="jcL-Yv-YP6" secondAttribute="leading" constant="20" symbolic="YES" id="YJI-11-BwL"/>
+                            <constraint firstItem="GBU-qJ-lQ6" firstAttribute="top" secondItem="jcL-Yv-YP6" secondAttribute="top" constant="24" id="ckJ-tr-of0"/>
                         </constraints>
                     </view>
                 </viewController>
