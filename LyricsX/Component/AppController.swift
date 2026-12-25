@@ -8,10 +8,12 @@
 //
 
 import AppKit
+import AVFoundation
 import CXShim
 import CXExtensions
 import LyricsService
 import MusicPlayer
+import struct MusicPlayer.MusicTrack
 import OpenCC
 import Regex
 
@@ -53,14 +55,16 @@ class AppController: NSObject {
     private override init() {
         super.init()
         selectedPlayer.currentTrackWillChange
-            .signal()
             .receive(on: DispatchQueue.lyricsDisplay.cx)
-            .invoke(AppController.currentTrackChanged, weaklyOn: self)
+            .sink { [weak self] track in
+                self?.loadLyrics(for: track)
+            }
             .store(in: &cancelBag)
         selectedPlayer.playbackStateWillChange
-            .signal()
             .receive(on: DispatchQueue.lyricsDisplay.cx)
-            .invoke(AppController.scheduleCurrentLineCheck, weaklyOn: self)
+            .sink { [weak self] state in
+                self?.scheduleCurrentLineCheck(playbackState: state)
+            }
             .store(in: &cancelBag)
         
         workspaceNC.cx.publisher(for: NSWorkspace.didTerminateApplicationNotification, object: nil)
@@ -70,19 +74,19 @@ class AppController: NSObject {
                     NSApplication.shared.terminate(nil)
                 }
             }.store(in: &cancelBag)
-        currentTrackChanged()
     }
     
     var currentLineCheckSchedule: Cancellable?
-    func scheduleCurrentLineCheck() {
+    func scheduleCurrentLineCheck(playbackState updatedState: PlaybackState? = nil) {
         currentLineCheckSchedule?.cancel()
         guard let lyrics = currentLyrics else {
             return
         }
-        let playbackState = MusicPlayers.Selected.shared.playbackState
+        let playbackState = updatedState ?? selectedPlayer.playbackState
         let playbackTime = playbackState.time
         let (index, next) = lyrics[playbackTime + lyrics.adjustedTimeDelay]
-        if currentLineIndex != index {
+        // Resuming after a seek can make the same line visible again.
+        if updatedState != nil || currentLineIndex != index {
             currentLineIndex = index
         }
         if let next = next, playbackState.isPlaying {
@@ -125,13 +129,26 @@ class AppController: NSObject {
     }
     
     func currentTrackChanged() {
+        loadLyrics(for: selectedPlayer.currentTrack)
+    }
+
+    func loadInitialLyricsIfNeeded() {
+        guard currentLyrics == nil, searchRequest == nil, let track = selectedPlayer.currentTrack else {
+            return
+        }
+        loadLyrics(for: track)
+    }
+
+    private func loadLyrics(for track: MusicTrack?) {
         if currentLyrics?.metadata.needsPersist == true {
             currentLyrics?.persist()
         }
         currentLyrics = nil
         currentLineIndex = nil
         searchCanceller?.cancel()
-        guard let track = selectedPlayer.currentTrack else {
+        searchCanceller = nil
+        searchRequest = nil
+        guard let track else {
             return
         }
         // FIXME: deal with optional value
@@ -144,14 +161,31 @@ class AppController: NSObject {
         
         var candidateLyricsURL: [(URL, Bool, Bool)] = []  // (fileURL, isSecurityScoped, needsSearching)
         
-        if defaults[.loadLyricsBesideTrack] {
-            if let fileName = track.fileURL?.deletingPathExtension() {
-                candidateLyricsURL += [
-                    (fileName.appendingPathExtension("lrcx"), false, false),
-                    (fileName.appendingPathExtension("lrc"), false, false)
-                ]
+        if let url = track.fileURL, url.isFileURL {
+            let basename = url.deletingPathExtension()
+            for ext in ["lrc", "lrcx"] {
+                let sidecar = basename.appendingPathExtension(ext)
+                if let lyrics = readLocalLyrics(at: sidecar) {
+                    lyrics.metadata.localURL = sidecar
+                    lyrics.metadata.title = title
+                    lyrics.metadata.artist = artist
+                    lyrics.filtrate()
+                    lyrics.recognizeLanguage()
+                    currentLyrics = lyrics
+                    return
+                }
             }
         }
+
+        if let url = track.fileURL, let lyrics = embeddedTimedLyrics(at: url) {
+            lyrics.metadata.title = title
+            lyrics.metadata.artist = artist
+            lyrics.filtrate()
+            lyrics.recognizeLanguage()
+            currentLyrics = lyrics
+            return
+        }
+
         let (url, security) = defaults.lyricsSavingPath()
         let titleForReading = title.replacingOccurrences(of: "/", with: ":")
         let artistForReading = artist.replacingOccurrences(of: "/", with: ":")
@@ -173,8 +207,7 @@ class AppController: NSObject {
                 }
             }
             
-            if let lrcContents = try? String(contentsOf: url, encoding: String.Encoding.utf8),
-                let lyrics = Lyrics(lrcContents) {
+            if let lyrics = readLocalLyrics(at: url) {
                 lyrics.metadata.localURL = url
                 lyrics.metadata.title = title
                 lyrics.metadata.artist = artist
@@ -216,6 +249,23 @@ class AppController: NSObject {
     
     // MARK: LyricsSourceDelegate
     
+    private func readLocalLyrics(at url: URL) -> Lyrics? {
+        let text = (try? String(contentsOf: url, encoding: .utf8)) ?? (try? String(contentsOf: url))
+        return text.flatMap { Lyrics($0) }
+    }
+
+    private func embeddedTimedLyrics(at url: URL) -> Lyrics? {
+        guard url.isFileURL, url.pathExtension.lowercased() == "mp3" else {
+            return nil
+        }
+        let asset = AVURLAsset(url: url)
+        let tags = AVMetadataItem.metadataItems(
+            from: asset.metadata,
+            filteredByIdentifier: .id3MetadataUnsynchronizedLyric
+        )
+        return tags.lazy.compactMap { $0.stringValue.flatMap { Lyrics($0) } }.first
+    }
+
     func lyricsReceived(lyrics: Lyrics) {
         guard let req = searchRequest,
             lyrics.metadata.request == req,

@@ -77,9 +77,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, NSMenu
         sharedKeys.forEach {
             groupDefaults.bind(NSBindingName($0.key), withDefaultName: $0)
         }
+
+        DispatchQueue.lyricsDisplay.async {
+            controller.loadInitialLyricsIfNeeded()
+        }
         
         #if IS_FOR_MAS
-        checkForMASReview(force: true)
+        checkForMASReview(force: true) {
+            DispatchQueue.lyricsDisplay.async {
+                controller.currentTrackChanged()
+            }
+        }
         #else
         SUUpdater.shared()?.checkForUpdatesInBackground()
         if #available(OSX 10.12.2, *) {

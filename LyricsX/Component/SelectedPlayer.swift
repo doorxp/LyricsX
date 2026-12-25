@@ -20,27 +20,12 @@ extension MusicPlayers {
         
         private var defaultsObservation: DefaultsObservation?
         
-        private var manualUpdateObservation: AnyCancellable?
-        
-        var manualUpdateInterval: TimeInterval = 1.0 {
-            didSet {
-                scheduleManualUpdate()
-            }
-        }
-        
         override init() {
             super.init()
             selectPlayer()
             scheduleManualUpdate()
             defaultsObservation = defaults.observe(keys: [.preferredPlayerIndex, .useSystemWideNowPlaying]) { [weak self] in
                 self?.selectPlayer()
-            }
-            manualUpdateObservation = playbackStateWillChange.sink { [weak self] state in
-                if state.isPlaying {
-                    self?.scheduleManualUpdate()
-                } else {
-                    self?.scheduleCanceller?.cancel()
-                }
             }
         }
         
@@ -59,13 +44,12 @@ extension MusicPlayers {
         }
         
         private var scheduleCanceller: Cancellable?
-        func scheduleManualUpdate() {
-            scheduleCanceller?.cancel()
-            guard manualUpdateInterval > 0 else { return }
-            let q = DispatchQueue.global().cx
-            let i: CXWrappers.DispatchQueue.SchedulerTimeType.Stride = .seconds(manualUpdateInterval)
-            scheduleCanceller = q.schedule(after: q.now.advanced(by: i), interval: i, tolerance: i * 0.1, options: nil) { [unowned self] in
-                self.designatedPlayer?.updatePlayerState()
+        private func scheduleManualUpdate() {
+            let q = DispatchQueue(label: "LyricsX.PlaybackPolling").cx
+            let interval: CXWrappers.DispatchQueue.SchedulerTimeType.Stride = .milliseconds(250)
+            // A seek can briefly report paused without delivering a prompt resume event.
+            scheduleCanceller = q.schedule(after: q.now.advanced(by: interval), interval: interval, tolerance: .milliseconds(25), options: nil) { [weak self] in
+                self?.designatedPlayer?.updatePlayerState()
             }
         }
     }

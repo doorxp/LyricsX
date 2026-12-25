@@ -20,18 +20,26 @@ var remoteVersion: Semver? {
         guard !response.draft else { return nil }
         return Semver(response.tag_name)
     } catch {
-        log("failed to read remote varsion: \(error)")
+        log("failed to read remote version: \(error)")
         return nil
     }
 }
 
 #if IS_FOR_MAS
     
-    func checkForMASReview(force: Bool = false) {
+    func checkForMASReview(force: Bool = false, onSearchEnabled: (() -> Void)? = nil) {
+        func updateReviewStatus(_ isInReview: Bool) {
+            let wasSearchEnabled = defaults[.isInMASReview] == false
+            defaults[.isInMASReview] = isInReview
+            if !isInReview && !wasSearchEnabled {
+                onSearchEnabled?()
+            }
+        }
+
         if let buildTime = Bundle.main.infoDictionary?["LX_BUILD_TIME"] as? Double {
             let dt = Date().timeIntervalSince1970 - buildTime
             if dt > masReviewPeriodLimit {
-                defaults[.isInMASReview] = false
+                updateReviewStatus(false)
                 return
             }
         }
@@ -43,7 +51,7 @@ var remoteVersion: Semver? {
             guard let remote = remoteVersion else {
                 return
             }
-            defaults[.isInMASReview] = local > remote
+            updateReviewStatus(local > remote)
         }
     }
     

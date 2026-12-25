@@ -54,12 +54,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         for _ in 0..<4 {
             host.deleteLastPathComponent()
         }
-        do {
-            try NSWorkspace.shared.launchApplication(at: host, configuration: [:])
+//        do {
+            let config = NSWorkspace.OpenConfiguration()
+            NSWorkspace.shared.openApplication(at: host, configuration: config, completionHandler: nil);
             NSLog("launch LyricsX succeed.")
-        } catch {
-            NSLog("launch LyricsX failed. reason: \(error)")
-        }
+//        } catch {
+//            NSLog("launch LyricsX failed. reason: \(error)")
+//        }
         NSApp.terminate(nil)
         abort() // fake invoking, just make compiler happy.
     }

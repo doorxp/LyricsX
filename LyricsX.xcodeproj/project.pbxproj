@@ -391,7 +391,6 @@
 		BB4141A11E458BA800A51775 = {
 			isa = PBXGroup;
 			children = (
-				BB7EC7B31E4ECFC400A0AC3F /* Frameworks */,
 				BB4141AC1E458BA800A51775 /* LyricsX */,
 				BB60F3021E889A1B00BA1FD2 /* LyricsXHelper */,
 				BB4141AB1E458BA800A51775 /* Products */,
@@ -443,13 +442,6 @@
 				BBFE81831F07776A00941735 /* Supporting Files */,
 			);
 			path = LyricsXHelper;
-			sourceTree = "<group>";
-		};
-		BB7EC7B31E4ECFC400A0AC3F /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		BB7EC7B41E4ECFFB00A0AC3F /* Controller */ = {
@@ -783,7 +775,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/usr/libexec/PlistBuddy -c \"Set :LX_BUILD_TIME $(date +\"%s\")\" \"${PROJECT_DIR}/${INFOPLIST_FILE}\"\n";
+			shellScript = "if [ \"${ENABLE_USER_SCRIPT_SANDBOXING:-NO}\" = YES ]; then exit 0; fi\n/usr/libexec/PlistBuddy -c \"Set :LX_BUILD_TIME $(date +\"%s\")\" \"${PROJECT_DIR}/${INFOPLIST_FILE}\"\n";
 		};
 		BB0A3AE02280312A006C2E52 /* Update Build Time */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -871,7 +863,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "buildNumber=$(/usr/libexec/PlistBuddy -c \"Print CFBundleVersion\" \"${PROJECT_DIR}/${INFOPLIST_FILE}\")\nbuildNumber=$(($buildNumber + 1))\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $buildNumber\" \"${PROJECT_DIR}/${INFOPLIST_FILE}\"";
+			shellScript = "if [ \"${ENABLE_USER_SCRIPT_SANDBOXING:-NO}\" = YES ]; then exit 0; fi\nbuildNumber=$(/usr/libexec/PlistBuddy -c \"Print CFBundleVersion\" \"${PROJECT_DIR}/${INFOPLIST_FILE}\")\nbuildNumber=$(($buildNumber + 1))\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $buildNumber\" \"${PROJECT_DIR}/${INFOPLIST_FILE}\"";
 		};
 		BB9163341F36371700E4E01C /* Upload dSYM */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1335,6 +1327,7 @@
 				DEVELOPMENT_TEAM = NQ38C4S2F3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Carthage/Build/Mac",
@@ -1364,6 +1357,7 @@
 				DEVELOPMENT_TEAM = NQ38C4S2F3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Carthage/Build/Mac",

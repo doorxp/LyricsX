@@ -41,30 +41,26 @@ class KaraokeLyricsWindowController: NSWindowController {
         makeConstraints()
         
         updateWindowFrame(animate: false)
-        
-        lyricsView.displayLrc("LyricsX")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-            self.lyricsView.displayLrc("")
-            AppController.shared.$currentLyrics
-                .signal()
-                .receive(on: DispatchQueue.lyricsDisplay.cx)
-                .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
-                .store(in: &self.cancelBag)
-            AppController.shared.$currentLineIndex
-                .signal()
-                .receive(on: DispatchQueue.lyricsDisplay.cx)
-                .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
-                .store(in: &self.cancelBag)
-            selectedPlayer.playbackStateWillChange
-                .signal()
-                .receive(on: DispatchQueue.lyricsDisplay.cx)
-                .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
-                .store(in: &self.cancelBag)
-            defaults.publisher(for: [.preferBilingualLyrics, .desktopLyricsOneLineMode])
-                .prepend()
-                .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
-                .store(in: &self.cancelBag)
-        }
+        self.lyricsView.displayLrc("")
+        AppController.shared.$currentLyrics
+            .signal()
+            .receive(on: DispatchQueue.lyricsDisplay.cx)
+            .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
+            .store(in: &self.cancelBag)
+        AppController.shared.$currentLineIndex
+            .signal()
+            .receive(on: DispatchQueue.lyricsDisplay.cx)
+            .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
+            .store(in: &self.cancelBag)
+        selectedPlayer.playbackStateWillChange
+            .signal()
+            .receive(on: DispatchQueue.lyricsDisplay.cx)
+            .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
+            .store(in: &self.cancelBag)
+        defaults.publisher(for: [.preferBilingualLyrics, .desktopLyricsOneLineMode])
+            .prepend()
+            .invoke(KaraokeLyricsWindowController.handleLyricsDisplay, weaklyOn: self)
+            .store(in: &self.cancelBag)
     }
     
     required init?(coder: NSCoder) {
