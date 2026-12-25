@@ -55,9 +55,18 @@ class KaraokeLabel: NSTextField {
     private func clearCache() {
         _attrString = nil
         _ctFrame = nil
+        invalidateIntrinsicContentSize()
         needsLayout = true
         needsDisplay = true
         removeProgressAnimation()
+    }
+    
+    override func setFrameSize(_ newSize: NSSize) {
+        if newSize != frame.size {
+            _ctFrame = nil
+            needsDisplay = true
+        }
+        super.setFrameSize(newSize)
     }
     
     private var _attrString: NSAttributedString?
@@ -100,7 +109,19 @@ class KaraokeLabel: NSTextField {
         let progression: CTFrameProgression = isVertical ? .rightToLeft : .topToBottom
         let frameAttr: [CTFrame.AttributeKey: Any] = [.progression: progression.rawValue as NSNumber]
         let framesetter = CTFramesetter.create(attributedString: attrString)
-        let (suggestSize, fitRange) = framesetter.suggestFrameSize(constraints: bounds.size, frameAttributes: frameAttr)
+        // Layout may round the label's frame down by a fraction of a point.
+        // If the text only misses fitting by that rounding error, lay it out
+        // at its intrinsic size instead, otherwise CoreText breaks the last
+        // characters onto a second line that the single-line height drops.
+        var constraints = bounds.size
+        let intrinsicSize = intrinsicContentSize
+        if intrinsicSize.width <= bounds.width + 1 {
+            constraints.width = max(constraints.width, intrinsicSize.width)
+        }
+        if intrinsicSize.height <= bounds.height + 1 {
+            constraints.height = max(constraints.height, intrinsicSize.height)
+        }
+        let (suggestSize, fitRange) = framesetter.suggestFrameSize(constraints: constraints, frameAttributes: frameAttr)
         let path = CGPath(rect: CGRect(origin: .zero, size: suggestSize), transform: nil)
         let ctFrame = framesetter.frame(stringRange: fitRange, path: path, frameAttributes: frameAttr)
         _ctFrame = ctFrame
@@ -112,7 +133,10 @@ class KaraokeLabel: NSTextField {
         let frameAttr: [CTFrame.AttributeKey: Any] = [.progression: progression.rawValue as NSNumber]
         let framesetter = CTFramesetter.create(attributedString: attrString)
         let constraints = CGSize(width: CGFloat.infinity, height: .infinity)
-        return framesetter.suggestFrameSize(constraints: constraints, frameAttributes: frameAttr).size
+        let size = framesetter.suggestFrameSize(constraints: constraints, frameAttributes: frameAttr).size
+        // CoreText returns fractional sizes; round up so layout never
+        // allocates a frame narrower than the text itself.
+        return NSSize(width: ceil(size.width), height: ceil(size.height))
     }
     
     override func draw(_ dirtyRect: NSRect) {
